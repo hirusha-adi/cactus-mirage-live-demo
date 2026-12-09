@@ -1,4 +1,10 @@
-"""Fetch the pinned Mirage release and serve the demo on loopback."""
+"""Serve the Mirage Vision Lab static site on loopback.
+
+The browser downloads the WASM runtime and Mirage weights on first visit
+(about 22 MiB), shows progress, and caches them for later loads. Use
+--prefetch to mirror those files into public/runtime/ for offline or
+air-gapped demos.
+"""
 import argparse
 import hashlib
 import shutil
@@ -41,8 +47,14 @@ def prepare_assets():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--prefetch",
+        action="store_true",
+        help="Download runtime assets into public/runtime/ before serving",
+    )
     args = parser.parse_args()
-    prepare_assets()
+    if args.prefetch:
+        prepare_assets()
     handler = partial(SimpleHTTPRequestHandler, directory=str(PUBLIC))
     with ThreadingHTTPServer(("127.0.0.1", args.port), handler) as server:
         print(f"Open http://localhost:{server.server_port}", flush=True)

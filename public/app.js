@@ -73,6 +73,47 @@ function status(message, kind = "") {
   if ($("#status").textContent !== message) $("#status").textContent = message;
   $("#status-dot").className = "dot " + kind;
 }
+function formatBytes(n) {
+  if (!n) return "0 B";
+  if (n < 1024) return n + " B";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+  return (n / (1024 * 1024)).toFixed(1) + " MB";
+}
+function setBootProgress({ label, loaded = 0, total = 0, phase, source }) {
+  const boot = $("#boot");
+  if (!boot || boot.classList.contains("is-done")) return;
+  const pct = total
+    ? Math.min(100, Math.round((loaded / total) * 100))
+    : phase === "init" || phase === "ready"
+      ? 100
+      : 0;
+  $("#boot-step").textContent =
+    label ||
+    (phase === "init" ? "Initializing model…" : "Downloading runtime…");
+  $("#boot-fill").style.width = pct + "%";
+  $("#boot-bar").setAttribute("aria-valuenow", pct);
+  $("#boot-pct").textContent = pct + "%";
+  if (total) {
+    const where =
+      source === "cache" ? " · cached" : source === "local" ? " · local" : "";
+    $("#boot-bytes").textContent =
+      formatBytes(loaded) + " / " + formatBytes(total) + where;
+  }
+  status(
+    phase === "init" ? "Initializing model" : "Downloading model",
+    "busy",
+  );
+}
+function finishBoot() {
+  const boot = $("#boot");
+  if (!boot || boot.classList.contains("is-done")) return;
+  $("#boot-step").textContent = "Model ready";
+  $("#boot-fill").style.width = "100%";
+  $("#boot-bar").setAttribute("aria-valuenow", 100);
+  $("#boot-pct").textContent = "100%";
+  boot.classList.add("is-done");
+  boot.setAttribute("aria-busy", "false");
+}
 function layoutPlane() {
   if (!width || !height) return;
   const scale = Math.min(
@@ -344,11 +385,18 @@ function analysisError(message) {
   wantsDecision = false;
   status("Analysis error", "error");
   notify(message);
+  finishBoot();
   render();
 }
 worker.onmessage = ({ data }) => {
+  if (data.type === "progress") {
+    setBootProgress(data);
+    return;
+  }
   if (data.type === "ready") {
     ready = true;
+    finishBoot();
+    status("Model ready");
     render();
     pump();
     return;
@@ -379,9 +427,15 @@ worker.onerror = () => {
   ready = false;
   busy = false;
   analysisError(
-    "The vision worker could not start. Restart the local server and reload this page.",
+    "The vision worker could not start. Reload this page, or check that your browser supports WebAssembly.",
   );
 };
+setBootProgress({
+  phase: "download",
+  label: "Preparing on-device runtime…",
+  loaded: 0,
+  total: 0,
+});
 worker.postMessage({ type: "init" });
 
 function resetSource(nextMode, name) {

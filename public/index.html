@@ -10,6 +10,30 @@
     <script src="app.js" type="module"></script>
   </head>
   <body>
+    <div id="boot" class="boot" aria-live="polite" aria-busy="true">
+      <div class="boot-card">
+        <img src="assets/mark.svg" alt="" width="40" height="40" />
+        <div class="eyebrow">
+          <span class="accent-line"></span> CACTUS COMPUTE
+        </div>
+        <h2>Loading Mirage</h2>
+        <p id="boot-step">Preparing on-device runtime…</p>
+        <div
+          class="boot-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          id="boot-bar"
+        >
+          <b id="boot-fill"></b>
+        </div>
+        <div class="boot-meta">
+          <span id="boot-pct">0%</span>
+          <span id="boot-bytes">~22 MB first visit</span>
+        </div>
+      </div>
+    </div>
     <header class="topbar">
       <div class="brand">
         <img src="assets/mark.svg" alt="" width="32" height="32" /><b>Mirage</b

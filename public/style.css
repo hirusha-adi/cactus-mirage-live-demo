@@ -58,6 +58,68 @@ i svg {
 [hidden] {
   display: none !important;
 }
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, #efe6d8 0%, transparent 55%),
+    linear-gradient(180deg, #f7f6f0 0%, #eceee6 100%);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+.boot.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.boot-card {
+  width: min(420px, 100%);
+  text-align: left;
+}
+.boot-card > img {
+  display: block;
+  margin-bottom: 18px;
+}
+.boot-card h2 {
+  font-size: clamp(28px, 5vw, 36px);
+  letter-spacing: -0.06em;
+  margin: 10px 0 8px;
+  font-weight: 650;
+}
+.boot-card > p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 1.5em;
+}
+.boot-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #e0e3d8;
+  overflow: hidden;
+}
+.boot-bar b {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #c4552a, #e76232);
+  transition: width 0.2s ease;
+}
+.boot-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #6a7168;
+  letter-spacing: 0.02em;
+}
 .topbar {
   height: 69px;
   border-bottom: 1px solid var(--border);
