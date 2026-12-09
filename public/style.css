@@ -278,8 +278,13 @@ h1 span {
 .inspector {
   border: 1px solid var(--border);
   border-radius: 12px;
-  overflow: hidden;
   background: #fcfcf8;
+}
+.monitor {
+  overflow: visible;
+}
+.inspector {
+  overflow: hidden;
 }
 .monitor-head,
 .monitor-foot {
@@ -293,6 +298,7 @@ h1 span {
   letter-spacing: 1.5px;
   font-size: 10px;
   font-weight: 600;
+  border-radius: 12px 12px 0 0;
 }
 .monitor-head div,
 .monitor-foot > span {
@@ -428,9 +434,43 @@ h1 span {
   font-variant-numeric: tabular-nums;
 }
 .tune-row input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: #c4552a;
+  height: 28px;
   margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+}
+.tune-row input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e0e3d8;
+}
+.tune-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #c4552a;
+  box-shadow: 0 0 0 1px #c9b1a2;
+}
+.tune-row input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e0e3d8;
+}
+.tune-row input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #c4552a;
+  box-shadow: 0 0 0 1px #c9b1a2;
 }
 .tune-hint {
   margin: 0;

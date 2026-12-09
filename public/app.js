@@ -61,7 +61,7 @@ let result,
   height = 0,
   cameraRequest = 0;
 let lastSample = $(".sample");
-const worker = new Worker("./vision-worker.js");
+const worker = new Worker("./vision-worker.js?v=3");
 
 function detailLabel(detail) {
   if (detail < 34) return "Fast";
@@ -625,21 +625,22 @@ all("[data-layer]").forEach(
       draw();
     }),
 );
-$("#fps").oninput = (e) => {
+let detailTimer;
+$("#fps").addEventListener("input", (e) => {
   settings.fps = Number(e.target.value);
   syncTuneLabels();
   if (mode === "camera" && ready && !busy && !failed) {
     clearTimeout(timer);
     timer = setTimeout(pump, Math.max(0, 1000 / settings.fps));
   }
-};
-$("#detail").oninput = (e) => {
+});
+$("#detail").addEventListener("input", (e) => {
   settings.detail = Number(e.target.value);
   syncTuneLabels();
-};
-$("#detail").onchange = () => {
-  if (mode !== "camera") queueFrame();
-};
+  clearTimeout(detailTimer);
+  if (mode === "camera") return;
+  detailTimer = setTimeout(queueFrame, 250);
+});
 all("[data-tab]").forEach(
   (b) =>
     (b.onclick = () => {
