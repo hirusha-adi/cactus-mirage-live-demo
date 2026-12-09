@@ -401,6 +401,43 @@ h1 span {
   background: #e7eee5;
   border-color: #adbfac;
 }
+.tune {
+  border-top: 1px solid var(--border);
+  padding: 14px 16px 16px;
+  display: grid;
+  gap: 12px;
+}
+.tune > .micro {
+  margin-bottom: -2px;
+}
+.tune-row {
+  display: grid;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.tune-row span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.tune-row b {
+  color: var(--ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.tune-row input[type="range"] {
+  width: 100%;
+  accent-color: #c4552a;
+  margin: 0;
+}
+.tune-hint {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #7a8176;
+}
 .samples {
   margin-top: 22px;
 }

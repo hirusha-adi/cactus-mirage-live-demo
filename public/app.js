@@ -39,6 +39,10 @@ const palette = [
   "#c9b1ef",
 ];
 const layers = { boxes: true, masks: false, text: false };
+const settings = {
+  fps: Number($("#fps").value) || 1,
+  detail: Number($("#detail").value) || 45,
+};
 let version = 0,
   mode = "sample",
   stream,
@@ -58,6 +62,45 @@ let result,
   cameraRequest = 0;
 let lastSample = $(".sample");
 const worker = new Worker("./vision-worker.js");
+
+function detailLabel(detail) {
+  if (detail < 34) return "Fast";
+  if (detail < 67) return "Balanced";
+  return "Accurate";
+}
+function inferenceOptions(detail) {
+  const t = Math.min(1, Math.max(0, detail / 100));
+  return {
+    mask_format: "polygons",
+    fields: ["bbox", "score", "mask"],
+    max_objects: Math.round(4 + t * 12),
+    max_text_lines: Math.round(4 + t * 12),
+    max_tokens: Math.round(192 + t * 576),
+  };
+}
+function captureMaxSide(detail) {
+  const t = Math.min(1, Math.max(0, detail / 100));
+  return Math.round(256 + t * 256);
+}
+function syncTuneLabels() {
+  $("#fps-val").textContent =
+    (Number.isInteger(settings.fps) ? settings.fps : settings.fps.toFixed(1)) +
+    " /s";
+  const opts = inferenceOptions(settings.detail);
+  $("#detail-val").textContent =
+    detailLabel(settings.detail) +
+    " · " +
+    opts.max_tokens +
+    " tok · " +
+    captureMaxSide(settings.detail) +
+    "px";
+}
+function queueFrame() {
+  if (!ready || !sourceReady || failed) return;
+  needsFrame = true;
+  if (!busy) pump();
+}
+syncTuneLabels();
 
 function element(tag, className, text) {
   const el = document.createElement(tag);
@@ -347,7 +390,8 @@ function pump() {
   if (!wantsDecision && !needsFrame && mode !== "camera") return;
   const isDecision = wantsDecision;
   if (!isDecision) needsFrame = false;
-  const scale = Math.min(1, 768 / Math.max(width, height));
+  const maxSide = captureMaxSide(settings.detail);
+  const scale = Math.min(1, maxSide / Math.max(width, height));
   capture.width = Math.max(1, Math.round(width * scale));
   capture.height = Math.max(1, Math.round(height * scale));
   try {
@@ -371,6 +415,7 @@ function pump() {
         rgba,
         width: capture.width,
         height: capture.height,
+        options: isDecision ? undefined : inferenceOptions(settings.detail),
       },
       [rgba.buffer],
     );
@@ -421,7 +466,8 @@ worker.onmessage = ({ data }) => {
   status(mode === "camera" ? "Live inference" : "Frame analyzed");
   $("#timing").textContent = (data.elapsed / 1000).toFixed(2) + " s";
   if (wantsDecision || needsFrame) pump();
-  else if (mode === "camera") timer = setTimeout(pump, 100);
+  else if (mode === "camera")
+    timer = setTimeout(pump, Math.max(0, 1000 / settings.fps));
 };
 worker.onerror = () => {
   ready = false;
@@ -579,6 +625,21 @@ all("[data-layer]").forEach(
       draw();
     }),
 );
+$("#fps").oninput = (e) => {
+  settings.fps = Number(e.target.value);
+  syncTuneLabels();
+  if (mode === "camera" && ready && !busy && !failed) {
+    clearTimeout(timer);
+    timer = setTimeout(pump, Math.max(0, 1000 / settings.fps));
+  }
+};
+$("#detail").oninput = (e) => {
+  settings.detail = Number(e.target.value);
+  syncTuneLabels();
+};
+$("#detail").onchange = () => {
+  if (mode !== "camera") queueFrame();
+};
 all("[data-tab]").forEach(
   (b) =>
     (b.onclick = () => {

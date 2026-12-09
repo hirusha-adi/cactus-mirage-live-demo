@@ -108,6 +108,37 @@
                 </button>
               </div>
             </div>
+            <div class="tune" aria-label="Processing controls">
+              <span class="micro">PROCESSING</span>
+              <label class="tune-row">
+                <span
+                  >Analysis rate <b id="fps-val">1 /s</b></span
+                >
+                <input
+                  type="range"
+                  id="fps"
+                  min="0.5"
+                  max="5"
+                  step="0.5"
+                  value="1"
+                />
+              </label>
+              <label class="tune-row">
+                <span>Detail <b id="detail-val">Balanced</b></span>
+                <input
+                  type="range"
+                  id="detail"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value="45"
+                />
+              </label>
+              <p class="tune-hint">
+                Higher detail spends more tokens per frame. Lower rate gives
+                each frame more wall time on webcam.
+              </p>
+            </div>
           </section>
           <section class="samples">
             <h2 class="micro">SAMPLE INPUTS</h2>

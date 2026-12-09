@@ -33,10 +33,11 @@ Serve the `public/` directory as a static site (Netlify, nginx, `python3 -m http
 ## Try it
 
 1. Wait for the load screen to finish (progress bar for download + model init).
-2. Select **Start webcam** and grant camera access. The preview runs continuously while Mirage analyzes one frame at a time. Inference speed depends on the device. Overlays describe the last analyzed frame and can lag behind motion.
-3. Switch **Boxes**, **Masks**, and **Text** on or off. **Overview** shows scene details, scored detections, and any object relationships. **OCR** shows recognized writing. **JSON** exposes the full scene result.
-4. In **Decision**, select **Analyze frame** to score *indoors* and *outdoors* on the current frame. The displayed decision stays until you request another or change inputs.
-5. Select **Stop webcam**, a sample, or **Open image** to switch to a still. Switching away from the webcam releases the camera. The **Street sign** sample is a good place to try OCR.
+2. Under **Processing**, set **Analysis rate** (webcam frames per second) and **Detail** (tokens and input size per frame; Accurate is slower and richer).
+3. Select **Start webcam** and grant camera access. The preview runs continuously while Mirage analyzes one frame at a time. Inference speed depends on the device. Overlays describe the last analyzed frame and can lag behind motion.
+4. Switch **Boxes**, **Masks**, and **Text** on or off. **Overview** shows scene details, scored detections, and any object relationships. **OCR** shows recognized writing. **JSON** exposes the full scene result.
+5. In **Decision**, select **Analyze frame** to score *indoors* and *outdoors* on the current frame. The displayed decision stays until you request another or change inputs.
+6. Select **Stop webcam**, a sample, or **Open image** to switch to a still. Switching away from the webcam releases the camera. The **Street sign** sample is a good place to try OCR.
 
 ## Sample images
 

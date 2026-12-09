@@ -30,7 +30,7 @@ const DOWNLOAD_TOTAL = Object.values(ASSETS).reduce(
 
 let engine;
 const capacity = 2 * 1024 * 1024;
-const options = {
+const defaultOptions = {
   mask_format: "polygons",
   fields: ["bbox", "score", "mask"],
   max_objects: 8,
@@ -222,7 +222,7 @@ function check(code) {
     throw new Error(engine.UTF8ToString(engine._cactus_last_error()));
 }
 
-function analyze({ rgba, width, height, decision }) {
+function analyze({ rgba, width, height, decision, options: frameOptions }) {
   const rgb = engine._malloc(width * height * 3);
   const out = engine._malloc(capacity);
   try {
@@ -234,7 +234,7 @@ function analyze({ rgba, width, height, decision }) {
     }
     const settings = decision
       ? { form: { environment: { enum: ["indoors", "outdoors"] } } }
-      : options;
+      : { ...defaultOptions, ...frameOptions };
     const start = performance.now();
     check(
       engine.ccall(
