@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f0" />
+    <title>Mirage · Vision playground</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/mark.svg" alt="" width="32" height="32" /><b>Mirage</b
+        ><span class="brand-divider"></span><span>Vision Lab</span>
+      </div>
+      <a
+        class="research"
+        href="https://cactuscompute.com/blog/mirage"
+        target="_blank"
+        rel="noreferrer"
+        >Model article <i data-icon="external"></i
+      ></a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <div class="eyebrow">
+            <span class="accent-line"></span> CACTUS COMPUTE
+          </div>
+          <h1>Vision playground<span>.</span></h1>
+          <p>See what Mirage detects, reads, and understands in a frame.</p>
+        </div>
+        <div class="actions">
+          <button id="upload"><i data-icon="upload"></i> Open image</button
+          ><input type="file" id="file" accept="image/*" hidden />
+          <button class="primary" id="camera">
+            <i data-icon="camera"></i><span>Start webcam</span>
+          </button>
+        </div>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <div class="layout">
+        <div class="inputs">
+          <section class="monitor" aria-label="Input monitor">
+            <div class="monitor-head">
+              <div><i data-icon="focus"></i> INPUT MONITOR</div>
+              <span id="feed"><b class="dot"></b> SAMPLE IMAGE</span>
+            </div>
+            <div class="stage" id="stage">
+              <div id="plane">
+                <img
+                  id="still"
+                  src="assets/workspace.jpg"
+                  alt="Workspace sample"
+                /><video id="video" autoplay playsinline muted hidden></video
+                ><svg
+                  id="overlay"
+                  viewBox="0 0 1000 1000"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                ></svg>
+                <div id="labels" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="monitor-foot">
+              <span
+                ><i data-icon="image"></i
+                ><span id="source-name">Workspace</span></span
+              ><span id="resolution">—</span>
+            </div>
+            <div class="layers">
+              <span class="micro">OVERLAYS</span>
+              <div id="layers">
+                <button data-layer="boxes" aria-pressed="true">
+                  <i data-icon="box"></i>Boxes
+                </button>
+                <button data-layer="masks" aria-pressed="false">
+                  <i data-icon="mask"></i>Masks
+                </button>
+                <button data-layer="text" aria-pressed="false">
+                  <i data-icon="type"></i>Text
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="samples">
+            <h2 class="micro">SAMPLE INPUTS</h2>
+            <div class="sample-list">
+              <button
+                class="sample"
+                data-src="assets/workspace.jpg"
+                aria-pressed="true"
+              >
+                <img src="assets/workspace.jpg" alt="" /><span>Workspace</span>
+              </button>
+              <button
+                class="sample"
+                data-src="assets/stop-sign.jpg"
+                aria-pressed="false"
+              >
+                <img src="assets/stop-sign.jpg" alt="" /><span
+                  >Street sign</span
+                >
+              </button>
+              <button
+                class="sample"
+                data-src="assets/coffee.jpg"
+                aria-pressed="false"
+              >
+                <img src="assets/coffee.jpg" alt="" /><span>Coffee</span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <section class="inspector">
+          <div class="inspector-head">
+            <span class="ins-icon"><i data-icon="wave"></i></span>
+            <h2>Scene inspector</h2>
+          </div>
+          <div class="tabs" aria-label="Inspector views">
+            <button data-tab="overview" aria-pressed="true">Overview</button
+            ><button data-tab="ocr" aria-pressed="false">OCR</button
+            ><button data-tab="decision" aria-pressed="false">Decision</button
+            ><button data-tab="json" aria-pressed="false">JSON</button>
+          </div>
+          <div id="report"></div>
+          <div class="inspector-foot">
+            <span
+              ><b id="status-dot" class="dot"></b
+              ><span id="status" role="status">Loading model</span></span
+            ><span id="timing"></span>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span
+          ><i data-icon="chip"></i>Mirage <span class="sep">/</span> 51.3M
+          parameters <span class="sep">/</span> 2-bit</span
+        ><span><i data-icon="lock"></i> On-device inference</span>
+      </footer>
+    </main>
+  </body>
+</html>
